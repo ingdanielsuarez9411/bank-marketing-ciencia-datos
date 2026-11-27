@@ -1,0 +1,120 @@
+{
+  "generado": "2026-11-24",
+  "umbral": 0.23667077720165253,
+  "clasificacion": {
+    "XGBoost": {
+      "PR-AUC": 0.4792,
+      "ROC-AUC": 0.8123,
+      "Accuracy": 0.8842,
+      "Precisión": 0.4882,
+      "Recall": 0.5819,
+      "F1": 0.531,
+      "Lift decil 1": 4.6206
+    },
+    "Regresión logística": {
+      "PR-AUC": 0.448,
+      "ROC-AUC": 0.7935,
+      "Accuracy": 0.8672,
+      "Precisión": 0.4351,
+      "Recall": 0.5991,
+      "F1": 0.5041,
+      "Lift decil 1": 4.3729
+    }
+  },
+  "regresion": {
+    "R2_log": 0.1241,
+    "RMSE_s": 274.5094,
+    "MAE_s": 155.328,
+    "duan": 1.4194,
+    "error_lote": {
+      "1 llamada": 61.57,
+      "50 llamadas": 9.51,
+      "200 llamadas": 4.58,
+      "1000 llamadas": 2.14
+    }
+  },
+  "segmentacion": {
+    "k": 3,
+    "silueta": 0.3653,
+    "ari_jerarquico": 0.948,
+    "pca_varianza": [
+      0.3368,
+      0.1892,
+      0.1611
+    ],
+    "nombres": {
+      "S1": "Tasas altas, clientes nuevos",
+      "S2": "Tasas bajas, confianza baja",
+      "S3": "Tasas mínimas, con historial"
+    },
+    "descripciones": {
+      "S1": "clientes sin historial llamados en periodos de Euribor alto, con más insistencia y la mitad por teléfono fijo. Es el grupo más grande y el de menor respuesta.",
+      "S2": "periodos de tasas bajas pero con confianza del consumidor muy baja, casi todos por celular y pocos con historial. Respuesta algo mayor al promedio.",
+      "S3": "periodos de tasas mínimas y mayor confianza, clientes algo mayores y con historial (muchos con éxito previo). Es el segmento de mayor respuesta y llamadas más largas."
+    },
+    "perfiles": {
+      "S1": {
+        "n": 19102,
+        "edad": 40.156,
+        "contactos": 2.818,
+        "previos": 0.0,
+        "euribor": 4.784,
+        "confianza": -39.382,
+        "pct_celular": 49.628,
+        "duracion_media_s": 254.359,
+        "tasa_suscripcion": 5.518,
+        "tasa_prueba": 5.026
+      },
+      "S2": {
+        "n": 7371,
+        "edad": 38.146,
+        "contactos": 2.158,
+        "previos": 0.386,
+        "euribor": 1.495,
+        "confianza": -45.827,
+        "pct_celular": 91.426,
+        "duracion_media_s": 258.247,
+        "tasa_suscripcion": 15.317,
+        "tasa_prueba": 16.072
+      },
+      "S3": {
+        "n": 2349,
+        "edad": 45.018,
+        "contactos": 1.828,
+        "previos": 0.9,
+        "euribor": 0.798,
+        "confianza": -32.823,
+        "pct_celular": 88.506,
+        "duracion_media_s": 283.032,
+        "tasa_suscripcion": 45.296,
+        "tasa_prueba": 47.655
+      }
+    }
+  },
+  "importancia_shap": {
+    "euribor3m": 0.3456000089645386,
+    "cons_conf_idx": 0.29510000348091125,
+    "contact": 0.21209999918937683,
+    "contactado_antes": 0.12309999763965607,
+    "month": 0.11259999871253967,
+    "poutcome": 0.10760000348091125,
+    "campaign_log": 0.061500001698732376,
+    "cons_price_idx": 0.0560000017285347,
+    "age": 0.05550000071525574,
+    "job": 0.051500000059604645,
+    "education": 0.051100000739097595,
+    "grupo_edad": 0.05050000175833702,
+    "default": 0.041600000113248825,
+    "marital": 0.017400000244379044,
+    "previous": 0.015799999237060547
+  },
+  "versiones": {
+    "pandas": "3.0.5",
+    "numpy": "2.5.3",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0",
+    "streamlit": "1.67.0",
+    "plotly": "7.1.0"
+  }
+}
